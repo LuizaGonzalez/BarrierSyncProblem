@@ -1,14 +1,18 @@
 package edu.eci.arsw.samples;
 
 import java.util.Random;
+import java.util.concurrent.BrokenBarrierException;
+import java.util.concurrent.CyclicBarrier;
 
 public class HiloProc extends Thread {
 
 	int waitPeriod=0;
 	int idHilo=0;
 	long resultado=0;
+
+	CyclicBarrier barrier;
 	
-	public HiloProc(int id){
+	public HiloProc(int id, CyclicBarrier barrier){
 		try {
 			Thread.sleep(10);
 		} catch (InterruptedException e) {
@@ -17,6 +21,7 @@ public class HiloProc extends Thread {
 		}
 		waitPeriod=Math.abs(new Random(System.currentTimeMillis()).nextInt()%5000);
 		idHilo=id;
+		this.barrier = barrier;
 	}
 	
 	public void run(){
@@ -31,10 +36,15 @@ public class HiloProc extends Thread {
 			}
 		}
 		resultado=System.currentTimeMillis()-startTime;
-	}
-	
-	
 
+        try {
+            barrier.await();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } catch (BrokenBarrierException e) {
+            throw new RuntimeException(e);
+        }
+    }
 	public long getResultado() {
 		return resultado;
 	}

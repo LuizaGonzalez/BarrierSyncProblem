@@ -1,26 +1,28 @@
 package edu.eci.arsw.samples;
 
+import java.util.concurrent.CyclicBarrier;
+
 public class Main {
 
-	public static void main(String[] args) {
-		int numHilos=20;
-		
-		HiloProc[] hilos=new HiloProc[numHilos];
-		
-		for (int i=0;i<numHilos;i++){
-			hilos[i]=new HiloProc(i);
+	public static void main(String[] args) throws Exception {
+		int numHilos = 20;
+		HiloProc[] hilos = new HiloProc[numHilos];
+
+		CyclicBarrier barrier = new CyclicBarrier(numHilos);
+
+		for (int i = 0; i < numHilos; i++) {
+			hilos[i] = new HiloProc(i, barrier);
 		}
-		for (int i=0;i<numHilos;i++){
+		for (int i = 0; i < numHilos; i++) {
 			hilos[i].start();
 		}
-
-		long tiempoPromedio=0;
-		
-		for (int i=0;i<numHilos;i++){
-			tiempoPromedio+=hilos[i].getResultado();
+		for (int i = 0; i < numHilos; i++) {
+			hilos[i].join();
 		}
-
-		System.out.println("El tiempo promedio de la ejecucion fue de:"+tiempoPromedio/numHilos);
+		long tiempoPromedio = 0;
+		for (int i = 0; i < numHilos; i++) {
+			tiempoPromedio += hilos[i].getResultado();
+		}
+		System.out.println("El tiempo promedio de la ejecución fue de: " + tiempoPromedio / numHilos);
 	}
-	
 }

@@ -13,3 +13,5 @@ finalmente poder dar un resultado acorde a al tiempo que se tardo en ejecutar lo
 Este resultado se da porque en  el codigo no tenemos un mecanismos de sincronización con una **barrera ciclica** que
 espera que accaben todos los hilos e imprima el mensaje.
 
+## **Evidencias Fotográficas**
+![img.png](imgCorrectoFuncionamiento.png)
