@@ -8,7 +8,7 @@ public class Main {
 		int numHilos = 20;
 		HiloProc[] hilos = new HiloProc[numHilos];
 
-		CyclicBarrier barrier = new CyclicBarrier(numHilos);
+		CyclicBarrier barrier = new CyclicBarrier(numHilos + 1);
 
 		for (int i = 0; i < numHilos; i++) {
 			hilos[i] = new HiloProc(i, barrier);
@@ -16,9 +16,8 @@ public class Main {
 		for (int i = 0; i < numHilos; i++) {
 			hilos[i].start();
 		}
-		for (int i = 0; i < numHilos; i++) {
-			hilos[i].join();
-		}
+		barrier.wait();
+
 		long tiempoPromedio = 0;
 		for (int i = 0; i < numHilos; i++) {
 			tiempoPromedio += hilos[i].getResultado();
